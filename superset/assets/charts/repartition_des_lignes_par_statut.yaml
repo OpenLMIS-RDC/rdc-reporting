@@ -1,0 +1,126 @@
+slice_name: "R\xE9partition des lignes par statut"
+description: null
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  datasource: 17__table
+  viz_type: echarts_timeseries_bar
+  adhoc_filters: []
+  x_axis: programme
+  metrics:
+  - expressionType: SQL
+    sqlExpression: COUNT(*)
+    label: Lignes
+    hasCustomLabel: true
+    optionName: m_f1a83x1g
+    aggregate: null
+    column: null
+    sqlExpressionType: SQL
+  groupby:
+  - expressionType: SQL
+    label: Statut
+    hasCustomLabel: true
+    optionName: c_statut_court
+    sqlExpression: "CASE statut WHEN '1. Rupture' THEN 'Rupture' WHEN '2. Risque de\
+      \ rupture' THEN 'Risque' WHEN '3. Satisfaisant' THEN 'Satisfaisant' WHEN '4.\
+      \ Stock pr\xE9sent - CMM indisponible' THEN 'CMM indisponible' WHEN '6. Surstock'\
+      \ THEN 'Surstock' ELSE statut END"
+  row_limit: 5000
+  orientation: horizontal
+  stack: Stack
+  contributionMode: row
+  show_legend: true
+  legendType: plain
+  legendOrientation: bottom
+  show_value: false
+  y_axis_format: .0%
+  truncateYAxis: false
+  rich_tooltip: true
+  color_scheme: supersetColors
+  x_axis_sort_series: name
+  x_axis_sort_series_ascending: true
+  x_axis_sort_asc: true
+  x_axis_label_rotation: 0
+  xAxisLabelRotation: 0
+query_context: "{\"datasource\":{\"id\":17,\"type\":\"table\"},\"force\":false,\"\
+  queries\":[{\"filters\":[{\"col\":\"periode\",\"op\":\"IN\",\"val\":[\"J-1\"]}],\"\
+  extras\":{\"having\":\"\",\"where\":\"\"},\"applied_time_extras\":{},\"columns\"\
+  :[{\"columnType\":\"BASE_AXIS\",\"sqlExpression\":\"programme\",\"label\":\"programme\"\
+  ,\"expressionType\":\"SQL\",\"isColumnReference\":true},{\"expressionType\":\"SQL\"\
+  ,\"hasCustomLabel\":true,\"label\":\"Statut\",\"optionName\":\"c_statut_court\"\
+  ,\"sqlExpression\":\"CASE statut WHEN '1. Rupture' THEN 'Rupture' WHEN '2. Risque\
+  \ de rupture' THEN 'Risque' WHEN '3. Satisfaisant' THEN 'Satisfaisant' WHEN '4.\
+  \ Stock pr\xE9sent - CMM indisponible' THEN 'CMM indisponible' WHEN '6. Surstock'\
+  \ THEN 'Surstock' ELSE statut END\"}],\"metrics\":[{\"aggregate\":null,\"column\"\
+  :null,\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"Lignes\",\"\
+  optionName\":\"m_f1a83x1g\",\"sqlExpression\":\"COUNT(*)\",\"sqlExpressionType\"\
+  :\"SQL\"}],\"orderby\":[[{\"aggregate\":null,\"column\":null,\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"Lignes\",\"optionName\":\"m_f1a83x1g\"\
+  ,\"sqlExpression\":\"COUNT(*)\",\"sqlExpressionType\":\"SQL\"},false]],\"annotation_layers\"\
+  :[],\"row_limit\":5000,\"series_columns\":[{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"Statut\",\"optionName\":\"c_statut_court\",\"sqlExpression\":\"\
+  CASE statut WHEN '1. Rupture' THEN 'Rupture' WHEN '2. Risque de rupture' THEN 'Risque'\
+  \ WHEN '3. Satisfaisant' THEN 'Satisfaisant' WHEN '4. Stock pr\xE9sent - CMM indisponible'\
+  \ THEN 'CMM indisponible' WHEN '6. Surstock' THEN 'Surstock' ELSE statut END\"}],\"\
+  series_limit\":0,\"group_others_when_limit_reached\":false,\"order_desc\":true,\"\
+  url_params\":{},\"custom_params\":{},\"custom_form_data\":{},\"time_offsets\":[],\"\
+  post_processing\":[{\"operation\":\"pivot\",\"options\":{\"index\":[\"programme\"\
+  ],\"columns\":[\"Statut\"],\"aggregates\":{\"Lignes\":{\"operator\":\"mean\"}},\"\
+  drop_missing_columns\":false}},{\"operation\":\"rename\",\"options\":{\"columns\"\
+  :{\"Lignes\":null},\"level\":0,\"inplace\":true}},{\"operation\":\"contribution\"\
+  ,\"options\":{\"orientation\":\"row\",\"time_shifts\":[]}},{\"operation\":\"flatten\"\
+  }]}],\"form_data\":{\"datasource\":\"17__table\",\"viz_type\":\"echarts_timeseries_bar\"\
+  ,\"slice_id\":205,\"url_params\":{},\"matrixify_enable\":false,\"matrixify_mode_columns\"\
+  :\"disabled\",\"matrixify_dimension_selection_mode_columns\":\"members\",\"matrixify_dimension_columns\"\
+  :{\"dimension\":\"\",\"values\":[]},\"matrixify_topn_value_columns\":10,\"matrixify_all_sort_by_columns\"\
+  :\"a_to_z\",\"matrixify_topn_order_columns\":true,\"matrixify_show_column_headers\"\
+  :true,\"matrixify_fit_columns_dynamically\":true,\"matrixify_mode_rows\":\"disabled\"\
+  ,\"matrixify_dimension_selection_mode_rows\":\"members\",\"matrixify_dimension_rows\"\
+  :{\"dimension\":\"\",\"values\":[]},\"matrixify_topn_value_rows\":10,\"matrixify_all_sort_by_rows\"\
+  :\"a_to_z\",\"matrixify_topn_order_rows\":true,\"matrixify_show_row_labels\":true,\"\
+  matrixify_row_height\":300,\"matrixify_charts_per_row\":4,\"matrixify_cell_title_template\"\
+  :\"\",\"x_axis\":\"programme\",\"xAxisForceCategorical\":false,\"x_axis_sort_asc\"\
+  :true,\"metrics\":[{\"aggregate\":null,\"column\":null,\"expressionType\":\"SQL\"\
+  ,\"hasCustomLabel\":true,\"label\":\"Lignes\",\"optionName\":\"m_f1a83x1g\",\"sqlExpression\"\
+  :\"COUNT(*)\",\"sqlExpressionType\":\"SQL\"}],\"groupby\":[{\"expressionType\":\"\
+  SQL\",\"hasCustomLabel\":true,\"label\":\"Statut\",\"optionName\":\"c_statut_court\"\
+  ,\"sqlExpression\":\"CASE statut WHEN '1. Rupture' THEN 'Rupture' WHEN '2. Risque\
+  \ de rupture' THEN 'Risque' WHEN '3. Satisfaisant' THEN 'Satisfaisant' WHEN '4.\
+  \ Stock pr\xE9sent - CMM indisponible' THEN 'CMM indisponible' WHEN '6. Surstock'\
+  \ THEN 'Surstock' ELSE statut END\"}],\"contributionMode\":\"row\",\"adhoc_filters\"\
+  :[],\"group_others_when_limit_reached\":false,\"order_desc\":true,\"row_limit\"\
+  :5000,\"truncate_metric\":true,\"show_empty_columns\":true,\"comparison_type\":\"\
+  values\",\"annotation_layers\":[],\"forecastEnabled\":false,\"forecastPeriods\"\
+  :10,\"forecastInterval\":0.8,\"orientation\":\"horizontal\",\"x_axis_title\":\"\"\
+  ,\"x_axis_title_margin\":0,\"y_axis_title\":\"\",\"y_axis_title_margin\":15,\"y_axis_title_position\"\
+  :\"Left\",\"sort_series_type\":\"sum\",\"sort_series_ascending\":false,\"color_scheme\"\
+  :\"d3Category10\",\"time_shift_color\":true,\"show_value\":false,\"stack\":\"Stack\"\
+  ,\"only_total\":true,\"percentage_threshold\":0,\"color_by_primary_axis\":false,\"\
+  minorTicks\":false,\"zoomable\":false,\"show_legend\":true,\"legendType\":\"plain\"\
+  ,\"legendOrientation\":\"bottom\",\"x_axis_time_format\":\"smart_date\",\"x_axis_number_format\"\
+  :\"~g\",\"xAxisLabelRotation\":0,\"xAxisLabelInterval\":\"auto\",\"y_axis_format\"\
+  :\".0%\",\"logAxis\":false,\"minorSplitLine\":false,\"truncateYAxis\":false,\"y_axis_bounds\"\
+  :[null,null],\"truncateXAxis\":true,\"force_max_interval\":false,\"rich_tooltip\"\
+  :true,\"showTooltipTotal\":true,\"showTooltipPercentage\":false,\"tooltipSortByMetric\"\
+  :false,\"tooltipTimeFormat\":\"smart_date\",\"echart_options\":\"{}\",\"x_axis_sort_series\"\
+  :\"name\",\"x_axis_sort_series_ascending\":true,\"chart_id\":205,\"label_colors\"\
+  :{\"1. Rupture\":\"#d03b3b\",\"2. Risque de rupture\":\"#ec835a\",\"3. Satisfaisant\"\
+  :\"#0ca30c\",\"4. Stock pr\xE9sent - CMM indisponible\":\"#8c8c8c\",\"6. Surstock\"\
+  :\"#fab219\",\"Rupture\":\"#d03b3b\",\"Risque\":\"#ec835a\",\"Satisfaisant\":\"\
+  #0ca30c\",\"CMM indisponible\":\"#8c8c8c\",\"Surstock\":\"#fab219\",\"Ruptures r\xE9\
+  centes (\u2264 30 j)\":\"#ec835a\",\"Ruptures anciennes (> 30 j)\":\"#d03b3b\"},\"\
+  shared_label_colors\":[\"\",\"Taux de rupture\",\"Taux de synchronisation\",\"lignes_en_rupture\"\
+  ],\"map_label_colors\":{\"1. Rupture\":\"#d03b3b\",\"2. Risque de rupture\":\"#ec835a\"\
+  ,\"3. Satisfaisant\":\"#0ca30c\",\"4. Stock pr\xE9sent - CMM indisponible\":\"#8c8c8c\"\
+  ,\"6. Surstock\":\"#fab219\",\"Rupture\":\"#d03b3b\",\"Risque\":\"#ec835a\",\"Satisfaisant\"\
+  :\"#0ca30c\",\"CMM indisponible\":\"#8c8c8c\",\"Surstock\":\"#fab219\",\"Ruptures\
+  \ r\xE9centes (\u2264 30 j)\":\"#ec835a\",\"Ruptures anciennes (> 30 j)\":\"#d03b3b\"\
+  },\"own_color_scheme\":\"supersetColors\",\"extra_filters\":[],\"extra_form_data\"\
+  :{\"filters\":[{\"col\":\"periode\",\"op\":\"IN\",\"val\":[\"J-1\"]}]},\"dashboardId\"\
+  :13,\"force\":true,\"result_format\":\"json\",\"result_type\":\"full\"},\"result_format\"\
+  :\"json\",\"result_type\":\"full\"}"
+cache_timeout: null
+uuid: d3475009-b591-4069-a365-0758f0a1d7a9
+version: 1.0.0
+dataset_uuid: 759bfb27-3540-48f6-aa36-9ea687114946
