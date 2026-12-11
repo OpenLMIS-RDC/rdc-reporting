@@ -29,16 +29,17 @@ params:
   show_value: false
   show_extra_controls: false
   x_axis_sort: Commandes
-  x_axis_sort_asc: false
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: true
+  xAxisLabelRotation: 0
   x_axis_title: ''
   y_axis_title: ''
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 722fd1d5-08d5-4565-9c44-c013efda3501
+uuid: c69b0029-1641-4731-9cb5-53bbdcb2adb1
 version: 1.0.0
 dataset_uuid: 57497c9e-a88b-4394-900a-e98ce3fa90a3

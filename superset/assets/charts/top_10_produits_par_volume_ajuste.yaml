@@ -28,16 +28,17 @@ params:
   show_value: true
   show_extra_controls: false
   x_axis_sort: "Volume ajust\xE9"
-  x_axis_sort_asc: false
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: true
+  xAxisLabelRotation: 0
   x_axis_title: ''
   y_axis_title: ''
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: f30e0d59-24b6-4028-b371-40560f5a046c
+uuid: f2e31ebe-036d-4ba1-8000-955b04c3e32e
 version: 1.0.0
 dataset_uuid: 5279f063-d572-484e-a63e-66dbb23ec2de

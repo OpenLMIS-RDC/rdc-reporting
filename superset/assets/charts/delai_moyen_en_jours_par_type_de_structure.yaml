@@ -30,16 +30,17 @@ params:
   stack: Stack
   show_value: true
   x_axis_sort: type_de_structure
-  x_axis_sort_asc: true
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: false
+  xAxisLabelRotation: 0
   x_axis_title: ''
   y_axis_title: ''
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 16c4a3ca-8b5d-4958-8549-b479eb5fd7d9
+uuid: d0236486-474b-4777-b3ac-8743d74b95c4
 version: 1.0.0
 dataset_uuid: e9654cf8-c497-42e4-a130-9ecb68cb08d2

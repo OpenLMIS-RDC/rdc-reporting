@@ -31,19 +31,20 @@ params:
   show_value: false
   contributionMode: row
   x_axis_sort: niveau_organisation
-  x_axis_sort_asc: true
+  x_axis_sort_asc: false
   xAxisLabelRotation: 0
   x_axis_title: Niveau organisationnel
   y_axis_title: Part des lignes
   x_axis_title_margin: 50
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: bf038682-f3aa-4f9e-8aeb-bb98c6f776e2
+uuid: f73b6968-1da8-47a1-a034-758c9342734e
 version: 1.0.0
 dataset_uuid: 04d9d4a7-e0d0-4ea4-8274-3517437df4e9

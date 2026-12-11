@@ -30,19 +30,20 @@ params:
   stack: null
   show_value: true
   x_axis_sort: Taux de rupture
-  x_axis_sort_asc: false
+  x_axis_sort_asc: true
   xAxisLabelRotation: 0
   x_axis_title: Niveau organisationnel
   y_axis_title: Taux de rupture
   x_axis_title_margin: 50
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 5de86c31-39e4-4c82-b707-578932b9ffb0
+uuid: acea4798-c21a-4353-b895-b83c8dc24794
 version: 1.0.0
 dataset_uuid: 04d9d4a7-e0d0-4ea4-8274-3517437df4e9

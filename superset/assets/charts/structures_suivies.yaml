@@ -10,16 +10,21 @@ params:
     sqlExpression: COUNT(DISTINCT structure)
     label: Structures
     hasCustomLabel: true
-    optionName: m_o4847d0k
-  subheader: Structures rapportant
-  y_axis_format: ',d'
-  header_font_size: 0.35
-  subheader_font_size: 0.125
+    optionName: m_6ns8b748
+    sqlExpressionType: SIMPLE
+    aggregate: null
+    column: null
   adhoc_filters: []
+  subheader: "Structures cens\xE9es g\xE9rer au moins un produit"
+  y_axis_format: ',d'
+  header_font_size: 0.4
+  subheader_font_size: 0.125
   time_range: No filter
+  time_format: smart_date
+  force_timestamp_formatting: false
   annotation_layers: []
 query_context: null
 cache_timeout: null
-uuid: 5d235dd0-0b13-41d2-b815-967ddf90825c
+uuid: 1985951b-763d-4aa5-900b-2037c7cfaf7e
 version: 1.0.0
-dataset_uuid: 759bfb27-3540-48f6-aa36-9ea687114946
+dataset_uuid: 3c5df730-cced-4285-814c-1d0ed6e6ec14

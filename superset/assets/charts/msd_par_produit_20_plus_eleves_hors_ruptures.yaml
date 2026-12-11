@@ -40,18 +40,19 @@ params:
   show_value: true
   show_extra_controls: false
   x_axis_sort: MSD
-  x_axis_sort_asc: false
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: true
+  xAxisLabelRotation: 0
   x_axis_title: ''
   y_axis_title: MSD (mois de couverture)
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 55c53057-8eb3-4d17-aee5-115eed9450aa
+uuid: c438a99f-bdd8-4631-b7f2-dc17d151fbe4
 version: 1.0.0
 dataset_uuid: 04d9d4a7-e0d0-4ea4-8274-3517437df4e9

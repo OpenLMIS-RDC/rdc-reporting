@@ -79,18 +79,12 @@ params:
     sqlExpression: "MAX(CASE CASE WHEN toDate(date_expiration) < today() THEN 0 WHEN\
       \ dateDiff('day', today(), toDate(date_expiration)) <= 30 THEN 1 WHEN dateDiff('day',\
       \ today(), toDate(date_expiration)) <= 60 THEN 2 WHEN dateDiff('day', today(),\
-      \ toDate(date_expiration)) <= 90 THEN 3 ELSE 4 END\n WHEN 0 THEN 'Lots d\xE9\
-      j\xE0 p\xE9rim\xE9s : lancer la proc\xE9dure de retrait et de destruction, documenter\
-      \ la perte dans l\u2019onglet Taux de perte et analyser la cause pour \xE9viter\
-      \ la r\xE9p\xE9tition.'\n WHEN 1 THEN '\xC9couler en priorit\xE9 selon le FEFO\
-      \ ou red\xE9ployer imm\xE9diatement vers une structure \xE0 forte consommation.\
-      \ Pass\xE9 ce d\xE9lai la perte est quasi certaine.'\n WHEN 2 THEN 'Lancer le\
-      \ red\xE9ploiement inter-structures maintenant : le d\xE9lai de validation et\
-      \ de transport consomme l\u2019essentiel de la marge restante.'\n WHEN 3 THEN\
-      \ 'Mettre sous surveillance, geler toute nouvelle commande de ce produit pour\
-      \ cette structure et pr\xE9parer un plan d\u2019\xE9coulement.'\n ELSE 'Aucune\
-      \ action. Refaire le contr\xF4le au prochain cycle mensuel.' END)"
-    label: Propositions d'actions
+      \ toDate(date_expiration)) <= 90 THEN 3 ELSE 4 END\n WHEN 0 THEN 'Retirer et\
+      \ d\xE9truire, documenter la perte.'\n WHEN 1 THEN '\xC9couler en FEFO ou red\xE9\
+      ployer imm\xE9diatement.'\n WHEN 2 THEN 'Lancer le red\xE9ploiement inter-structures.'\n\
+      \ WHEN 3 THEN 'Surveiller et geler les commandes du produit.'\n ELSE 'Aucune\
+      \ action.' END)"
+    label: Action
     hasCustomLabel: true
     optionName: m_bd8a1nnb
     sqlExpressionType: SIMPLE

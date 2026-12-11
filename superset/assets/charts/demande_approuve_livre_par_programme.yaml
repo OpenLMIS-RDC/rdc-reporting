@@ -38,16 +38,17 @@ params:
   show_value: false
   show_extra_controls: false
   x_axis_sort: "Quantit\xE9 demand\xE9e"
-  x_axis_sort_asc: false
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: true
+  xAxisLabelRotation: 0
   x_axis_title: ''
   y_axis_title: ''
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 72e8e09c-9390-4fb5-8275-a10c360b0911
+uuid: dc52af0e-8a4e-4a23-9b09-38679e6847df
 version: 1.0.0
 dataset_uuid: 57497c9e-a88b-4394-900a-e98ce3fa90a3

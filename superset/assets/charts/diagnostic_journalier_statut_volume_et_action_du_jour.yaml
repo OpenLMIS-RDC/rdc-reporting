@@ -66,21 +66,14 @@ params:
     aggregate: null
     column: null
   - expressionType: SQL
-    sqlExpression: "MAX(CASE statut\n WHEN '1. Rupture' THEN 'Stock nul. Constituer\
-      \ la liste d\u2019action du jour \xE0 partir du graphique \xAB Produits en rupture\
-      \ au dernier jour \xBB.'\n WHEN '2. Risque de rupture' THEN 'Moins d\u2019un\
-      \ mois de couverture : lancer le r\xE9approvisionnement imm\xE9diatement, sans\
-      \ attendre le cycle de commande.'\n WHEN '3. Satisfaisant' THEN 'Couverture\
-      \ de 1 \xE0 3 mois. Aucune action, maintenir la saisie quotidienne des mouvements.'\n\
-      \ WHEN '4. Stock pr\xE9sent - CMM indisponible' THEN 'Il y a du stock mais aucune\
-      \ consommation exploitable : impossible de juger la couverture. Faire remonter\
-      \ les consommations pour que la CMM se calcule.'\n WHEN '5. Sans donn\xE9e'\
-      \ THEN 'Aucune donn\xE9e de stock ce jour-l\xE0. Relancer la structure : la\
-      \ compl\xE9tude de la saisie conditionne la fiabilit\xE9 du taux de rupture.'\n\
-      \ WHEN '6. Surstock' THEN 'Plus de 3 mois de couverture : suspendre les commandes\
-      \ et proposer un transfert vers les structures en rupture du m\xEAme produit.'\n\
-      \ ELSE 'Statut non reconnu : signaler \xE0 l\u2019\xE9quipe donn\xE9es.' END)"
-    label: Propositions d'actions
+    sqlExpression: "MAX(CASE statut\n WHEN '1. Rupture' THEN 'Stock nul : traiter\
+      \ aujourd\u2019hui.'\n WHEN '2. Risque de rupture' THEN 'Moins d\u2019un mois\
+      \ : r\xE9approvisionner sans attendre.'\n WHEN '3. Satisfaisant' THEN 'Aucune\
+      \ action.'\n WHEN '4. Stock pr\xE9sent - CMM indisponible' THEN 'Faire remonter\
+      \ les consommations.'\n WHEN '5. Sans donn\xE9e' THEN 'Relancer la structure\
+      \ pour la saisie.'\n WHEN '6. Surstock' THEN 'Suspendre les commandes, proposer\
+      \ un transfert.'\n ELSE 'Signaler \xE0 l\u2019\xE9quipe donn\xE9es.' END)"
+    label: Action
     hasCustomLabel: true
     optionName: m_ubhh139b
     sqlExpressionType: SIMPLE

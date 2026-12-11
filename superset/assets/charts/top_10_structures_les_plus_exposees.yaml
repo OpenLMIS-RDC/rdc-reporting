@@ -37,18 +37,19 @@ params:
   show_value: false
   logAxis: false
   x_axis_sort: "Quantit\xE9 \u2264 90 jours"
-  x_axis_sort_asc: false
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: true
+  xAxisLabelRotation: 0
   x_axis_title: ''
   y_axis_title: "Unit\xE9s"
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 8a0e6905-3d3e-45ff-9e20-0d17cc7abfdf
+uuid: f702da41-a09d-424c-b737-f12fce3f2c1c
 version: 1.0.0
 dataset_uuid: 8c994ec6-0cc7-4601-a021-28a32372771a

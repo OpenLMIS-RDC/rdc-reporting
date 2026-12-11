@@ -31,19 +31,20 @@ params:
   show_value: false
   contributionMode: row
   x_axis_sort: niveau_organisation
-  x_axis_sort_asc: true
+  x_axis_sort_asc: false
   xAxisLabelRotation: 0
   x_axis_title: Niveau organisationnel
   y_axis_title: "Part des couples structure \xD7 produit"
   x_axis_title_margin: 50
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 04bee377-f424-4e7e-ada7-94065bcea824
+uuid: a7af62d3-7eb9-461b-9388-f2b9d1eb8ee5
 version: 1.0.0
 dataset_uuid: 3c5df730-cced-4285-814c-1d0ed6e6ec14

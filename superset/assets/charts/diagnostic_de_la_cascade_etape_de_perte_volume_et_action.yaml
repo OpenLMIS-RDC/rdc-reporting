@@ -96,23 +96,13 @@ params:
       \ THEN 1 WHEN COALESCE(qte_approuvee,0) < 0.8*qte_demandee THEN 2 WHEN COALESCE(qte_livree,0)\
       \ < 0.8*greatest(COALESCE(qte_approuvee,0),1) THEN 3 WHEN COALESCE(qte_rejetee,0)\
       \ > 0.05*greatest(COALESCE(qte_livree,0),1) THEN 4 ELSE 5 END)\n WHEN 1 THEN\
-      \ 'Rien n\u2019est sorti sur ces lignes. V\xE9rifier d\u2019abord que les exp\xE9\
-      ditions sont bien saisies, puis remonter le blocage au niveau central. Croiser\
-      \ avec l\u2019onglet Statut des commandes pour situer l\u2019\xE9tape.'\n WHEN\
-      \ 2 THEN 'Le volume est perdu d\xE8s l\u2019arbitrage, avant toute contrainte\
-      \ logistique. Revoir les r\xE8gles d\u2019approbation et le calibrage des quantit\xE9\
-      s : une demande syst\xE9matiquement rabot\xE9e entra\xEEne une sur-demande en\
-      \ retour.'\n WHEN 3 THEN 'Rupture amont ou probl\xE8me de transport. V\xE9rifier\
-      \ la disponibilit\xE9 dans le Rapport d\u2019\xE9tat de stock, puis le circuit\
-      \ logistique du programme concern\xE9.'\n WHEN 4 THEN 'La qualit\xE9 de ce qui\
-      \ arrive est en cause, pas la quantit\xE9. Investiguer les lots et les conditions\
-      \ de transport, et contr\xF4ler les dates de p\xE9remption \xE0 l\u2019exp\xE9\
-      dition.'\n WHEN 5 THEN 'Aucune action. Maintenir le rythme de commande et la\
-      \ r\xE9gularit\xE9 de la saisie mensuelle.'\n ELSE 'Angle mort de remont\xE9\
-      e, pas une absence de besoin. Confirmer aupr\xE8s des structures que les r\xE9\
-      quisitions ont bien \xE9t\xE9 transmises, puis corriger la saisie avant d\u2019\
-      exploiter la tendance.' END)"
-    label: Propositions d'actions
+      \ 'Rien n\u2019est sorti : v\xE9rifier la saisie puis escalader.'\n WHEN 2 THEN\
+      \ 'Perte \xE0 l\u2019arbitrage : revoir les r\xE8gles d\u2019approbation.'\n\
+      \ WHEN 3 THEN 'Rupture amont ou transport : v\xE9rifier la disponibilit\xE9\
+      .'\n WHEN 4 THEN 'Qualit\xE9 en cause : contr\xF4ler les lots et le transport.'\n\
+      \ WHEN 5 THEN 'Aucune action.'\n ELSE 'Rien remont\xE9 : confirmer aupr\xE8\
+      s des structures.' END)"
+    label: Action
     hasCustomLabel: true
     optionName: m_isxrdpfk
     sqlExpressionType: SIMPLE

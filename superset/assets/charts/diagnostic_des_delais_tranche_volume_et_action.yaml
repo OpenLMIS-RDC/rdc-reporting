@@ -79,20 +79,12 @@ params:
   - expressionType: SQL
     sqlExpression: "MAX(CASE (CASE WHEN delai_traitement_jours IS NULL THEN 5 WHEN\
       \ delai_traitement_jours > 30 THEN 1 WHEN delai_traitement_jours > 14 THEN 2\
-      \ WHEN delai_traitement_jours > 7 THEN 3 ELSE 4 END)\n WHEN 1 THEN 'Le circuit\
-      \ est rompu, pas seulement lent. Traiter la r\xE9quisition \xE0 la main : appeler\
-      \ la structure et l\u2019entrep\xF4t, identifier l\u2019\xE9tape bloquante dans\
-      \ l\u2019onglet Statut des commandes, puis relancer.'\n WHEN 2 THEN 'Rechercher\
-      \ l\u2019\xE9tape la plus longue (approbation ou transport) et corriger le circuit.\
-      \ En attendant, augmenter la quantit\xE9 command\xE9e pour couvrir le d\xE9\
-      lai r\xE9el.'\n WHEN 3 THEN 'Regrouper les r\xE9quisitions de la zone sur un\
-      \ m\xEAme passage logistique et fiabiliser la date d\u2019approbation.'\n WHEN\
-      \ 4 THEN 'Aucune action. Maintenir le rythme et la r\xE9gularit\xE9 de la saisie\
-      \ des dates de r\xE9ception.'\n ELSE 'D\xE9lai ind\xE9termin\xE9, pas nul. V\xE9\
-      rifier si la r\xE9ception a eu lieu sans \xEAtre saisie ou si la commande est\
-      \ r\xE9ellement bloqu\xE9e, puis corriger la saisie avant d\u2019interpr\xE9\
-      ter le d\xE9lai moyen.' END)"
-    label: Propositions d'actions
+      \ WHEN delai_traitement_jours > 7 THEN 3 ELSE 4 END)\n WHEN 1 THEN 'Circuit\
+      \ rompu : traiter la r\xE9quisition \xE0 la main.'\n WHEN 2 THEN 'Corriger l\u2019\
+      \xE9tape la plus longue du circuit.'\n WHEN 3 THEN 'Regrouper les r\xE9quisitions\
+      \ sur un m\xEAme passage.'\n WHEN 4 THEN 'Aucune action.'\n ELSE 'D\xE9lai inconnu\
+      \ : v\xE9rifier si la r\xE9ception a \xE9t\xE9 saisie.' END)"
+    label: Action
     hasCustomLabel: true
     optionName: m_nxc9sj2n
     sqlExpressionType: SIMPLE

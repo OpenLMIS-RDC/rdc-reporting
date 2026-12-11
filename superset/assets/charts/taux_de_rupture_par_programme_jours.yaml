@@ -30,19 +30,20 @@ params:
   stack: null
   show_value: true
   x_axis_sort: Taux de rupture
-  x_axis_sort_asc: false
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: true
+  xAxisLabelRotation: 0
   x_axis_title: Programme
   y_axis_title: Taux de rupture
   x_axis_title_margin: 125
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: b88e0459-14f1-49af-b932-6e11e68c58d6
+uuid: 2a0d1d1e-2b03-4aab-a5b7-15413b5d5cc0
 version: 1.0.0
 dataset_uuid: e9fe3024-68a9-44fe-9027-3eb5e7d539bc

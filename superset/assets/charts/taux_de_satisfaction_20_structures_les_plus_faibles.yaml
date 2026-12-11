@@ -27,16 +27,17 @@ params:
   stack: null
   show_value: true
   x_axis_sort: Taux de satisfaction (%)
-  x_axis_sort_asc: true
-  xAxisLabelRotation: 45
+  x_axis_sort_asc: false
+  xAxisLabelRotation: 0
   x_axis_title: ''
   y_axis_title: ''
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: ad830807-a058-4e0d-9961-ffe9582530cd
+uuid: 28a64d8c-270b-43b7-b260-bd78da396ac2
 version: 1.0.0
 dataset_uuid: 17046be8-41a9-4785-be1f-06dc20aac8ce

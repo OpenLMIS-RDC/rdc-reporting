@@ -56,16 +56,11 @@ params:
     column: null
   - expressionType: SQL
     sqlExpression: "MAX(CASE statut_disponibilite\n WHEN '1. Stock disponible' THEN\
-      \ 'Rien \xE0 faire. Ces couples structure \xD7 produit constituent le vivier\
-      \ mobilisable pour un red\xE9ploiement vers les ruptures confirm\xE9es.'\n WHEN\
-      \ '2. Rupture confirm\xE9e' THEN 'Rupture r\xE9elle et v\xE9rifi\xE9e : c\u2019\
-      est le seul p\xE9rim\xE8tre sur lequel dimensionner une commande. Traiter produit\
-      \ par produit en partant du Top 15 ci-dessous.'\n WHEN '3. Pas de donn\xE9es'\
-      \ THEN 'Ce n\u2019est pas une rupture mais une absence de fiche de stock. Relancer\
-      \ les structures concern\xE9es : tant que cette part reste \xE9lev\xE9e, aucun\
-      \ autre indicateur de l\u2019onglet n\u2019est fiable.'\n ELSE 'Statut non reconnu\
-      \ : signaler \xE0 l\u2019\xE9quipe donn\xE9es.' END)"
-    label: Propositions d'actions
+      \ 'Rien \xE0 faire. Source possible pour un red\xE9ploiement.'\n WHEN '2. Rupture\
+      \ confirm\xE9e' THEN 'Rupture r\xE9elle : dimensionner la commande ici.'\n WHEN\
+      \ '3. Pas de donn\xE9es' THEN 'Pas une rupture : relancer la saisie des fiches.'\n\
+      \ ELSE 'Signaler \xE0 l\u2019\xE9quipe donn\xE9es.' END)"
+    label: Action
     hasCustomLabel: true
     optionName: m_a141bwza
     sqlExpressionType: SIMPLE

@@ -24,19 +24,20 @@ params:
   show_value: true
   show_extra_controls: false
   x_axis_sort: tranche_celerite
-  x_axis_sort_asc: true
+  x_axis_sort_asc: false
   xAxisLabelRotation: 0
   x_axis_title: "Tranche de d\xE9lai total"
   y_axis_title: "Nombre de r\xE9quisitions"
   x_axis_title_margin: 30
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 1cfcba36-abb2-410b-9417-055431b34700
+uuid: 32cf1c7c-cf03-45ca-b2df-9f370dad48d3
 version: 1.0.0
 dataset_uuid: 6e01057a-c11b-4348-aa3a-121742f36d79

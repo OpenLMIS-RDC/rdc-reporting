@@ -74,20 +74,13 @@ params:
     aggregate: null
     column: null
   - expressionType: SQL
-    sqlExpression: "CASE\n WHEN AVG(est_en_rupture) >= 0.9 THEN 'Rupture quasi totale\
-      \ \xE0 ce niveau : le blocage est en amont (commande, financement ou livraison\
-      \ nationale). Escalader au niveau central \u2014 un red\xE9ploiement local ne\
-      \ suffira pas.'\n WHEN AVG(est_en_rupture) >= 0.6 THEN 'Niveau tr\xE8s tendu.\
-      \ V\xE9rifier si le niveau imm\xE9diatement sup\xE9rieur d\xE9tient du stock\
-      \ : si oui le probl\xE8me est la distribution, organiser les livraisons ; sinon\
-      \ passer commande d\u2019urgence.'\n WHEN AVG(est_en_rupture) >= 0.3 THEN 'Tension\
-      \ localis\xE9e. Descendre dans le tableau crois\xE9 pour isoler les produits\
-      \ et structures concern\xE9s, puis r\xE9approvisionner de fa\xE7on cibl\xE9\
-      e.'\n WHEN AVG(est_en_surstock) >= 0.2 THEN 'Ce niveau d\xE9tient du surstock\
-      \ alors que d\u2019autres sont en rupture : organiser un red\xE9ploiement descendant\
-      \ avant p\xE9remption.'\n ELSE 'Situation ma\xEEtris\xE9e. Ce niveau peut servir\
-      \ de source pour approvisionner les niveaux en tension.' END"
-    label: Propositions d'actions
+    sqlExpression: "CASE\n WHEN AVG(est_en_rupture) >= 0.9 THEN 'Blocage en amont\
+      \ : escalader au niveau central.'\n WHEN AVG(est_en_rupture) >= 0.6 THEN 'R\xE9\
+      approvisionner ce niveau en urgence.'\n WHEN AVG(est_en_rupture) >= 0.3 THEN\
+      \ 'Relever le stock de s\xE9curit\xE9 \xE0 ce niveau.'\n WHEN AVG(est_en_surstock)\
+      \ >= 0.2 THEN 'Red\xE9ployer vers les niveaux en tension.'\n ELSE 'Aucune action.\
+      \ Niveau mobilisable comme source.' END"
+    label: Action
     hasCustomLabel: true
     optionName: m_l70jwraq
     sqlExpressionType: SIMPLE

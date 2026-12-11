@@ -27,19 +27,20 @@ params:
   show_value: true
   show_extra_controls: false
   x_axis_sort: etape
-  x_axis_sort_asc: true
+  x_axis_sort_asc: false
   xAxisLabelRotation: 0
   x_axis_title: "\xC9tape atteinte"
   y_axis_title: Jours (moyenne)
   x_axis_title_margin: 30
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: 0d2bc598-d8d1-4810-86eb-83998d9960ec
+uuid: 278bd178-5d4f-4d1b-88ed-09befc9593af
 version: 1.0.0
 dataset_uuid: 0920c8ab-4b6b-435d-8ad1-5a0ccfa81820

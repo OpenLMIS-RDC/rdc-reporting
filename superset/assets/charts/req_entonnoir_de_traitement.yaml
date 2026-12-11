@@ -24,19 +24,20 @@ params:
   show_value: true
   show_extra_controls: false
   x_axis_sort: etape
-  x_axis_sort_asc: true
+  x_axis_sort_asc: false
   xAxisLabelRotation: 0
   x_axis_title: "\xC9tape du circuit"
   y_axis_title: "Nombre de r\xE9quisitions"
   x_axis_title_margin: 30
   y_axis_title_margin: 30
   y_axis_title_position: Left
-  orientation: vertical
+  orientation: horizontal
   legendType: scroll
   legendOrientation: top
   annotation_layers: []
+  x_axis_label_rotation: 0
 query_context: null
 cache_timeout: null
-uuid: f94fc2e3-3d55-4d22-8d21-5d0a975b8c18
+uuid: 3f8593d1-e0c9-4cbe-bec2-c19343386012
 version: 1.0.0
 dataset_uuid: 0920c8ab-4b6b-435d-8ad1-5a0ccfa81820
