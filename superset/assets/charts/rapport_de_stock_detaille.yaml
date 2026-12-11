@@ -1,0 +1,266 @@
+slice_name: "Rapport de stock d\xE9taill\xE9"
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 17__table
+  viz_type: table
+  adhoc_filters: []
+  align_pn: false
+  all_columns: []
+  color_pn: false
+  column_config:
+    CMM (M-1):
+      d3NumberFormat: ',.2f'
+      horizontalAlign: right
+    "Gravit\xE9":
+      d3NumberFormat: ',d'
+    MSD:
+      d3NumberFormat: ',.2f'
+      horizontalAlign: right
+    Pertes:
+      d3NumberFormat: ',d'
+      horizontalAlign: right
+    SDU:
+      d3NumberFormat: ',d'
+      horizontalAlign: right
+    "Stock re\xE7u":
+      d3NumberFormat: ',d'
+      horizontalAlign: right
+    "Stock \xE0 l'ouverture":
+      d3NumberFormat: ',d'
+      horizontalAlign: right
+    produit:
+      horizontalAlign: left
+    Consom:
+      d3NumberFormat: ',d'
+      horizontalAlign: right
+    Programme:
+      horizontalAlign: left
+  conditional_formatting:
+  - colorScheme: '#d92d20'
+    column: "Gravit\xE9"
+    operator: '='
+    targetValue: 1
+  - colorScheme: '#e8770c'
+    column: "Gravit\xE9"
+    operator: '='
+    targetValue: 2
+  - colorScheme: '#12984f'
+    column: "Gravit\xE9"
+    operator: '='
+    targetValue: 3
+  - colorScheme: '#98a2b3'
+    column: "Gravit\xE9"
+    operator: '='
+    targetValue: 4
+  - colorScheme: '#334155'
+    column: "Gravit\xE9"
+    operator: '='
+    targetValue: 5
+  - colorScheme: '#2563eb'
+    column: "Gravit\xE9"
+    operator: '='
+    targetValue: 6
+  groupby:
+  - produit
+  include_search: true
+  metrics:
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: "Gravit\xE9"
+    optionName: m_gravit
+    sqlExpression: "CASE\n WHEN SUM(stock_disponible) IS NULL THEN 5\n WHEN SUM(stock_disponible)\
+      \ <= 0 THEN 1\n WHEN SUM(cmm_m_1) = 0 THEN 4\n WHEN SUM(stock_disponible)/SUM(cmm_m_1)\
+      \ < 1 THEN 2\n WHEN SUM(stock_disponible)/SUM(cmm_m_1) <= 3 THEN 3\n ELSE 6\
+      \ END"
+  - expressionType: SQL
+    sqlExpression: MIN(programme)
+    label: Programme
+    hasCustomLabel: true
+    optionName: m_programme
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: "Stock \xE0 l'ouverture"
+    optionName: m_stocklouve
+    sqlExpression: SUM(stock_ouverture)
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: "Stock re\xE7u"
+    optionName: m_stockreu
+    sqlExpression: SUM(stock_recu)
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: Pertes
+    optionName: m_pertes
+    sqlExpression: SUM(pertes)
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: Consom
+    optionName: m_consommati
+    sqlExpression: SUM(consommations)
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: SDU
+    optionName: m_stockdispo
+    sqlExpression: SUM(stock_disponible)
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: CMM (M-1)
+    optionName: m_cmmm1
+    sqlExpression: ROUND(SUM(cmm_m_1),2)
+  - expressionType: SQL
+    hasCustomLabel: true
+    label: MSD
+    optionName: m_msd
+    sqlExpression: CASE WHEN SUM(cmm_m_1) > 0 THEN ROUND(SUM(stock_disponible)/SUM(cmm_m_1),2)
+      END
+  order_by_cols: []
+  order_desc: false
+  page_length: 50
+  percent_metrics: []
+  query_mode: aggregate
+  row_limit: 10000
+  server_page_length: 50
+  server_pagination: true
+  show_cell_bars: false
+  table_timestamp_format: smart_date
+  time_range: No filter
+  timeseries_limit_metric:
+    expressionType: SQL
+    hasCustomLabel: true
+    label: tri
+    optionName: m_2isdw97w
+    sqlExpression: MIN(produit)
+  allow_render_html: true
+  annotation_layers: []
+query_context: "{\"datasource\":{\"id\":17,\"type\":\"table\"},\"force\":false,\"\
+  queries\":[{\"time_range\":\"No filter\",\"filters\":[{\"col\":\"periode\",\"op\"\
+  :\"IN\",\"val\":[\"J-1\"]}],\"extras\":{\"having\":\"\",\"where\":\"\"},\"applied_time_extras\"\
+  :{},\"columns\":[\"produit\"],\"metrics\":[{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"Gravit\xE9\",\"optionName\":\"m_gravit\",\"sqlExpression\":\"\
+  CASE\\n WHEN SUM(stock_disponible) IS NULL THEN 5\\n WHEN SUM(stock_disponible)\
+  \ <= 0 THEN 1\\n WHEN SUM(cmm_m_1) = 0 THEN 4\\n WHEN SUM(stock_disponible)/SUM(cmm_m_1)\
+  \ < 1 THEN 2\\n WHEN SUM(stock_disponible)/SUM(cmm_m_1) <= 3 THEN 3\\n ELSE 6 END\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"Programme\",\"\
+  optionName\":\"m_programme\",\"sqlExpression\":\"MIN(programme)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"Stock \xE0 l'ouverture\",\"optionName\"\
+  :\"m_stocklouve\",\"sqlExpression\":\"SUM(stock_ouverture)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"Stock re\xE7u\",\"optionName\":\"m_stockreu\"\
+  ,\"sqlExpression\":\"SUM(stock_recu)\"},{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"Pertes\",\"optionName\":\"m_pertes\",\"sqlExpression\":\"SUM(pertes)\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"Consom\",\"optionName\"\
+  :\"m_consommati\",\"sqlExpression\":\"SUM(consommations)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"SDU\",\"optionName\":\"m_stockdispo\"\
+  ,\"sqlExpression\":\"SUM(stock_disponible)\"},{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"CMM (M-1)\",\"optionName\":\"m_cmmm1\",\"sqlExpression\":\"ROUND(SUM(cmm_m_1),2)\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"MSD\",\"optionName\"\
+  :\"m_msd\",\"sqlExpression\":\"CASE WHEN SUM(cmm_m_1) > 0 THEN ROUND(SUM(stock_disponible)/SUM(cmm_m_1),2)\
+  \ END\"}],\"orderby\":[[{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\"\
+  :\"tri\",\"optionName\":\"m_2isdw97w\",\"sqlExpression\":\"MIN(produit)\"},true]],\"\
+  annotation_layers\":[],\"row_limit\":50,\"row_offset\":0,\"series_limit\":0,\"series_limit_metric\"\
+  :{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"tri\",\"optionName\"\
+  :\"m_2isdw97w\",\"sqlExpression\":\"MIN(produit)\"},\"group_others_when_limit_reached\"\
+  :false,\"order_desc\":false,\"url_params\":{},\"custom_params\":{},\"custom_form_data\"\
+  :{},\"post_processing\":[],\"time_offsets\":[]},{\"time_range\":\"No filter\",\"\
+  filters\":[{\"col\":\"periode\",\"op\":\"IN\",\"val\":[\"J-1\"]}],\"extras\":{\"\
+  having\":\"\",\"where\":\"\"},\"applied_time_extras\":{},\"columns\":[\"produit\"\
+  ],\"metrics\":[{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"\
+  Gravit\xE9\",\"optionName\":\"m_gravit\",\"sqlExpression\":\"CASE\\n WHEN SUM(stock_disponible)\
+  \ IS NULL THEN 5\\n WHEN SUM(stock_disponible) <= 0 THEN 1\\n WHEN SUM(cmm_m_1)\
+  \ = 0 THEN 4\\n WHEN SUM(stock_disponible)/SUM(cmm_m_1) < 1 THEN 2\\n WHEN SUM(stock_disponible)/SUM(cmm_m_1)\
+  \ <= 3 THEN 3\\n ELSE 6 END\"},{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"\
+  label\":\"Programme\",\"optionName\":\"m_programme\",\"sqlExpression\":\"MIN(programme)\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"Stock \xE0 l'ouverture\"\
+  ,\"optionName\":\"m_stocklouve\",\"sqlExpression\":\"SUM(stock_ouverture)\"},{\"\
+  expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"Stock re\xE7u\",\"\
+  optionName\":\"m_stockreu\",\"sqlExpression\":\"SUM(stock_recu)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"Pertes\",\"optionName\":\"m_pertes\"\
+  ,\"sqlExpression\":\"SUM(pertes)\"},{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"Consom\",\"optionName\":\"m_consommati\",\"sqlExpression\":\"\
+  SUM(consommations)\"},{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\"\
+  :\"SDU\",\"optionName\":\"m_stockdispo\",\"sqlExpression\":\"SUM(stock_disponible)\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"CMM (M-1)\",\"\
+  optionName\":\"m_cmmm1\",\"sqlExpression\":\"ROUND(SUM(cmm_m_1),2)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"MSD\",\"optionName\":\"m_msd\",\"sqlExpression\"\
+  :\"CASE WHEN SUM(cmm_m_1) > 0 THEN ROUND(SUM(stock_disponible)/SUM(cmm_m_1),2) END\"\
+  }],\"orderby\":[[{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"\
+  tri\",\"optionName\":\"m_2isdw97w\",\"sqlExpression\":\"MIN(produit)\"},true]],\"\
+  annotation_layers\":[],\"row_limit\":10000,\"row_offset\":0,\"series_limit\":0,\"\
+  series_limit_metric\":{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\"\
+  :\"tri\",\"optionName\":\"m_2isdw97w\",\"sqlExpression\":\"MIN(produit)\"},\"group_others_when_limit_reached\"\
+  :false,\"order_desc\":false,\"url_params\":{},\"custom_params\":{},\"custom_form_data\"\
+  :{},\"post_processing\":[],\"time_offsets\":[],\"is_rowcount\":true}],\"form_data\"\
+  :{\"datasource\":\"17__table\",\"viz_type\":\"table\",\"slice_id\":207,\"url_params\"\
+  :{},\"matrixify_enable\":false,\"matrixify_mode_columns\":\"disabled\",\"matrixify_dimension_selection_mode_columns\"\
+  :\"members\",\"matrixify_dimension_columns\":{\"dimension\":\"\",\"values\":[]},\"\
+  matrixify_topn_value_columns\":10,\"matrixify_all_sort_by_columns\":\"a_to_z\",\"\
+  matrixify_topn_order_columns\":true,\"matrixify_show_column_headers\":true,\"matrixify_fit_columns_dynamically\"\
+  :true,\"matrixify_mode_rows\":\"disabled\",\"matrixify_dimension_selection_mode_rows\"\
+  :\"members\",\"matrixify_dimension_rows\":{\"dimension\":\"\",\"values\":[]},\"\
+  matrixify_topn_value_rows\":10,\"matrixify_all_sort_by_rows\":\"a_to_z\",\"matrixify_topn_order_rows\"\
+  :true,\"matrixify_show_row_labels\":true,\"matrixify_row_height\":300,\"matrixify_charts_per_row\"\
+  :3,\"matrixify_cell_title_template\":\"\",\"query_mode\":\"aggregate\",\"groupby\"\
+  :[\"produit\"],\"temporal_columns_lookup\":{},\"metrics\":[{\"expressionType\":\"\
+  SQL\",\"hasCustomLabel\":true,\"label\":\"Gravit\xE9\",\"optionName\":\"m_gravit\"\
+  ,\"sqlExpression\":\"CASE\\n WHEN SUM(stock_disponible) IS NULL THEN 5\\n WHEN SUM(stock_disponible)\
+  \ <= 0 THEN 1\\n WHEN SUM(cmm_m_1) = 0 THEN 4\\n WHEN SUM(stock_disponible)/SUM(cmm_m_1)\
+  \ < 1 THEN 2\\n WHEN SUM(stock_disponible)/SUM(cmm_m_1) <= 3 THEN 3\\n ELSE 6 END\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"Programme\",\"\
+  optionName\":\"m_programme\",\"sqlExpression\":\"MIN(programme)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"Stock \xE0 l'ouverture\",\"optionName\"\
+  :\"m_stocklouve\",\"sqlExpression\":\"SUM(stock_ouverture)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"Stock re\xE7u\",\"optionName\":\"m_stockreu\"\
+  ,\"sqlExpression\":\"SUM(stock_recu)\"},{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"Pertes\",\"optionName\":\"m_pertes\",\"sqlExpression\":\"SUM(pertes)\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"Consom\",\"optionName\"\
+  :\"m_consommati\",\"sqlExpression\":\"SUM(consommations)\"},{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"SDU\",\"optionName\":\"m_stockdispo\"\
+  ,\"sqlExpression\":\"SUM(stock_disponible)\"},{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"CMM (M-1)\",\"optionName\":\"m_cmmm1\",\"sqlExpression\":\"ROUND(SUM(cmm_m_1),2)\"\
+  },{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"MSD\",\"optionName\"\
+  :\"m_msd\",\"sqlExpression\":\"CASE WHEN SUM(cmm_m_1) > 0 THEN ROUND(SUM(stock_disponible)/SUM(cmm_m_1),2)\
+  \ END\"}],\"all_columns\":[],\"percent_metrics\":[],\"adhoc_filters\":[],\"timeseries_limit_metric\"\
+  :{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"tri\",\"optionName\"\
+  :\"m_2isdw97w\",\"sqlExpression\":\"MIN(produit)\"},\"order_by_cols\":[],\"order_desc\"\
+  :false,\"server_pagination\":true,\"server_page_length\":50,\"row_limit\":10000,\"\
+  percent_metric_calculation\":\"row_limit\",\"show_totals\":false,\"table_timestamp_format\"\
+  :\"smart_date\",\"page_length\":50,\"include_search\":true,\"allow_rearrange_columns\"\
+  :false,\"allow_render_html\":true,\"column_config\":{\"CMM (M-1)\":{\"d3NumberFormat\"\
+  :\",.2f\",\"horizontalAlign\":\"right\"},\"Consom\":{\"d3NumberFormat\":\",d\",\"\
+  horizontalAlign\":\"right\"},\"Gravit\xE9\":{\"d3NumberFormat\":\",d\"},\"MSD\"\
+  :{\"d3NumberFormat\":\",.2f\",\"horizontalAlign\":\"right\"},\"Pertes\":{\"d3NumberFormat\"\
+  :\",d\",\"horizontalAlign\":\"right\"},\"Programme\":{\"horizontalAlign\":\"left\"\
+  },\"SDU\":{\"d3NumberFormat\":\",d\",\"horizontalAlign\":\"right\"},\"Stock re\xE7\
+  u\":{\"d3NumberFormat\":\",d\",\"horizontalAlign\":\"right\"},\"Stock \xE0 l'ouverture\"\
+  :{\"d3NumberFormat\":\",d\",\"horizontalAlign\":\"right\"},\"produit\":{\"horizontalAlign\"\
+  :\"left\"}},\"show_cell_bars\":false,\"align_pn\":false,\"color_pn\":false,\"comparison_color_enabled\"\
+  :false,\"comparison_color_scheme\":\"Green\",\"conditional_formatting\":[{\"colorScheme\"\
+  :\"#d92d20\",\"column\":\"Gravit\xE9\",\"operator\":\"=\",\"targetValue\":1},{\"\
+  colorScheme\":\"#e8770c\",\"column\":\"Gravit\xE9\",\"operator\":\"=\",\"targetValue\"\
+  :2},{\"colorScheme\":\"#12984f\",\"column\":\"Gravit\xE9\",\"operator\":\"=\",\"\
+  targetValue\":3},{\"colorScheme\":\"#98a2b3\",\"column\":\"Gravit\xE9\",\"operator\"\
+  :\"=\",\"targetValue\":4},{\"colorScheme\":\"#334155\",\"column\":\"Gravit\xE9\"\
+  ,\"operator\":\"=\",\"targetValue\":5},{\"colorScheme\":\"#2563eb\",\"column\":\"\
+  Gravit\xE9\",\"operator\":\"=\",\"targetValue\":6}],\"comparison_type\":\"values\"\
+  ,\"annotation_layers\":[],\"time_range\":\"No filter\",\"chart_id\":207,\"label_colors\"\
+  :{\"1. Rupture\":\"#d03b3b\",\"2. Risque de rupture\":\"#ec835a\",\"3. Satisfaisant\"\
+  :\"#0ca30c\",\"4. Stock pr\xE9sent - CMM indisponible\":\"#8c8c8c\",\"6. Surstock\"\
+  :\"#fab219\",\"Rupture\":\"#d03b3b\",\"Risque\":\"#ec835a\",\"Satisfaisant\":\"\
+  #0ca30c\",\"CMM indisponible\":\"#8c8c8c\",\"Surstock\":\"#fab219\",\"Ruptures r\xE9\
+  centes (\u2264 30 j)\":\"#ec835a\",\"Ruptures anciennes (> 30 j)\":\"#d03b3b\"},\"\
+  shared_label_colors\":[\"\",\"Taux de rupture\",\"Taux de synchronisation\",\"lignes_en_rupture\"\
+  ],\"map_label_colors\":{\"1. Rupture\":\"#d03b3b\",\"2. Risque de rupture\":\"#ec835a\"\
+  ,\"3. Satisfaisant\":\"#0ca30c\",\"4. Stock pr\xE9sent - CMM indisponible\":\"#8c8c8c\"\
+  ,\"6. Surstock\":\"#fab219\",\"Rupture\":\"#d03b3b\",\"Risque\":\"#ec835a\",\"Satisfaisant\"\
+  :\"#0ca30c\",\"CMM indisponible\":\"#8c8c8c\",\"Surstock\":\"#fab219\",\"Ruptures\
+  \ r\xE9centes (\u2264 30 j)\":\"#ec835a\",\"Ruptures anciennes (> 30 j)\":\"#d03b3b\"\
+  },\"color_scheme\":\"d3Category10\",\"extra_filters\":[],\"extra_form_data\":{\"\
+  filters\":[{\"col\":\"periode\",\"op\":\"IN\",\"val\":[\"J-1\"]}]},\"dashboardId\"\
+  :13,\"force\":true,\"result_format\":\"json\",\"result_type\":\"full\"},\"result_format\"\
+  :\"json\",\"result_type\":\"full\"}"
+cache_timeout: null
+uuid: dde117a0-ffdf-4eb0-a92f-a3dd9dc80f23
+version: 1.0.0
+dataset_uuid: 759bfb27-3540-48f6-aa36-9ea687114946
