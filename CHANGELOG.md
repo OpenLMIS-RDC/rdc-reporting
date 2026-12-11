@@ -1,3 +1,9 @@
+1.0.1 / 2026-12-11
+==================
+
+Bug fixes:
+* ODRC-174: Suivi journalier des stocks - charts restored and linked to the layout by uuid, so the dashboard imports on any Superset instance.
+
 1.0.0 / 2026-12-11
 ==================
 
