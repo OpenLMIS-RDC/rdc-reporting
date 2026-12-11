@@ -1,0 +1,93 @@
+slice_name: Stock disponible par programme
+description: null
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  datasource: 17__table
+  viz_type: echarts_timeseries_bar
+  adhoc_filters: []
+  x_axis: programme
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(stock_disponible)/COUNT(DISTINCT date_rapport)
+    label: SDU
+    hasCustomLabel: true
+    optionName: m_lqgvqf
+  groupby: []
+  row_limit: 20
+  orientation: horizontal
+  x_axis_sort: SDU
+  x_axis_sort_asc: true
+  show_legend: false
+  show_value: true
+  y_axis_format: SMART_NUMBER
+  truncateYAxis: false
+  color_scheme: d3Category10
+  rich_tooltip: true
+  stack: null
+  x_axis_label_rotation: 0
+  xAxisLabelRotation: 0
+query_context: "{\"datasource\":{\"id\":17,\"type\":\"table\"},\"force\":false,\"\
+  queries\":[{\"filters\":[{\"col\":\"periode\",\"op\":\"IN\",\"val\":[\"J-1\"]}],\"\
+  extras\":{\"having\":\"\",\"where\":\"\"},\"applied_time_extras\":{},\"columns\"\
+  :[{\"columnType\":\"BASE_AXIS\",\"sqlExpression\":\"programme\",\"label\":\"programme\"\
+  ,\"expressionType\":\"SQL\",\"isColumnReference\":true}],\"metrics\":[{\"expressionType\"\
+  :\"SQL\",\"hasCustomLabel\":true,\"label\":\"SDU\",\"optionName\":\"m_lqgvqf\",\"\
+  sqlExpression\":\"SUM(stock_disponible)/COUNT(DISTINCT date_rapport)\"}],\"orderby\"\
+  :[[{\"expressionType\":\"SQL\",\"hasCustomLabel\":true,\"label\":\"SDU\",\"optionName\"\
+  :\"m_lqgvqf\",\"sqlExpression\":\"SUM(stock_disponible)/COUNT(DISTINCT date_rapport)\"\
+  },false]],\"annotation_layers\":[],\"row_limit\":20,\"series_columns\":[],\"series_limit\"\
+  :0,\"group_others_when_limit_reached\":false,\"order_desc\":true,\"url_params\"\
+  :{},\"custom_params\":{},\"custom_form_data\":{},\"time_offsets\":[],\"post_processing\"\
+  :[{\"operation\":\"pivot\",\"options\":{\"index\":[\"programme\"],\"columns\":[],\"\
+  aggregates\":{\"SDU\":{\"operator\":\"mean\"}},\"drop_missing_columns\":false}},{\"\
+  operation\":\"sort\",\"options\":{\"by\":\"SDU\",\"ascending\":true}},{\"operation\"\
+  :\"flatten\"}]}],\"form_data\":{\"datasource\":\"17__table\",\"viz_type\":\"echarts_timeseries_bar\"\
+  ,\"slice_id\":204,\"url_params\":{},\"matrixify_enable\":false,\"matrixify_mode_columns\"\
+  :\"disabled\",\"matrixify_dimension_selection_mode_columns\":\"members\",\"matrixify_dimension_columns\"\
+  :{\"dimension\":\"\",\"values\":[]},\"matrixify_topn_value_columns\":10,\"matrixify_all_sort_by_columns\"\
+  :\"a_to_z\",\"matrixify_topn_order_columns\":true,\"matrixify_show_column_headers\"\
+  :true,\"matrixify_fit_columns_dynamically\":true,\"matrixify_mode_rows\":\"disabled\"\
+  ,\"matrixify_dimension_selection_mode_rows\":\"members\",\"matrixify_dimension_rows\"\
+  :{\"dimension\":\"\",\"values\":[]},\"matrixify_topn_value_rows\":10,\"matrixify_all_sort_by_rows\"\
+  :\"a_to_z\",\"matrixify_topn_order_rows\":true,\"matrixify_show_row_labels\":true,\"\
+  matrixify_row_height\":300,\"matrixify_charts_per_row\":4,\"matrixify_cell_title_template\"\
+  :\"\",\"x_axis\":\"programme\",\"xAxisForceCategorical\":false,\"x_axis_sort\":\"\
+  SDU\",\"x_axis_sort_asc\":true,\"metrics\":[{\"expressionType\":\"SQL\",\"hasCustomLabel\"\
+  :true,\"label\":\"SDU\",\"optionName\":\"m_lqgvqf\",\"sqlExpression\":\"SUM(stock_disponible)/COUNT(DISTINCT\
+  \ date_rapport)\"}],\"groupby\":[],\"adhoc_filters\":[],\"group_others_when_limit_reached\"\
+  :false,\"order_desc\":true,\"row_limit\":20,\"truncate_metric\":true,\"show_empty_columns\"\
+  :true,\"comparison_type\":\"values\",\"annotation_layers\":[],\"forecastEnabled\"\
+  :false,\"forecastPeriods\":10,\"forecastInterval\":0.8,\"orientation\":\"horizontal\"\
+  ,\"x_axis_title\":\"\",\"x_axis_title_margin\":0,\"y_axis_title\":\"\",\"y_axis_title_margin\"\
+  :15,\"y_axis_title_position\":\"Left\",\"sort_series_type\":\"sum\",\"sort_series_ascending\"\
+  :false,\"color_scheme\":\"d3Category10\",\"time_shift_color\":true,\"show_value\"\
+  :true,\"stack\":null,\"only_total\":true,\"percentage_threshold\":0,\"color_by_primary_axis\"\
+  :false,\"minorTicks\":false,\"zoomable\":false,\"show_legend\":false,\"legendType\"\
+  :\"scroll\",\"legendOrientation\":\"top\",\"x_axis_time_format\":\"smart_date\"\
+  ,\"x_axis_number_format\":\"~g\",\"xAxisLabelRotation\":0,\"xAxisLabelInterval\"\
+  :\"auto\",\"y_axis_format\":\"SMART_NUMBER\",\"logAxis\":false,\"minorSplitLine\"\
+  :false,\"truncateYAxis\":false,\"y_axis_bounds\":[null,null],\"truncateXAxis\":true,\"\
+  force_max_interval\":false,\"rich_tooltip\":true,\"showTooltipTotal\":true,\"showTooltipPercentage\"\
+  :false,\"tooltipSortByMetric\":false,\"tooltipTimeFormat\":\"smart_date\",\"echart_options\"\
+  :\"{}\",\"chart_id\":204,\"label_colors\":{\"1. Rupture\":\"#d03b3b\",\"2. Risque\
+  \ de rupture\":\"#ec835a\",\"3. Satisfaisant\":\"#0ca30c\",\"4. Stock pr\xE9sent\
+  \ - CMM indisponible\":\"#8c8c8c\",\"6. Surstock\":\"#fab219\",\"Rupture\":\"#d03b3b\"\
+  ,\"Risque\":\"#ec835a\",\"Satisfaisant\":\"#0ca30c\",\"CMM indisponible\":\"#8c8c8c\"\
+  ,\"Surstock\":\"#fab219\",\"Ruptures r\xE9centes (\u2264 30 j)\":\"#ec835a\",\"\
+  Ruptures anciennes (> 30 j)\":\"#d03b3b\"},\"shared_label_colors\":[\"\",\"Taux\
+  \ de rupture\",\"Taux de synchronisation\",\"lignes_en_rupture\"],\"map_label_colors\"\
+  :{\"1. Rupture\":\"#d03b3b\",\"2. Risque de rupture\":\"#ec835a\",\"3. Satisfaisant\"\
+  :\"#0ca30c\",\"4. Stock pr\xE9sent - CMM indisponible\":\"#8c8c8c\",\"6. Surstock\"\
+  :\"#fab219\",\"Rupture\":\"#d03b3b\",\"Risque\":\"#ec835a\",\"Satisfaisant\":\"\
+  #0ca30c\",\"CMM indisponible\":\"#8c8c8c\",\"Surstock\":\"#fab219\",\"Ruptures r\xE9\
+  centes (\u2264 30 j)\":\"#ec835a\",\"Ruptures anciennes (> 30 j)\":\"#d03b3b\"},\"\
+  own_color_scheme\":\"d3Category10\",\"extra_filters\":[],\"extra_form_data\":{\"\
+  filters\":[{\"col\":\"periode\",\"op\":\"IN\",\"val\":[\"J-1\"]}]},\"dashboardId\"\
+  :13,\"force\":true,\"result_format\":\"json\",\"result_type\":\"full\"},\"result_format\"\
+  :\"json\",\"result_type\":\"full\"}"
+cache_timeout: null
+uuid: a05168b2-730b-4b9e-b807-d8f5fb560b9e
+version: 1.0.0
+dataset_uuid: 759bfb27-3540-48f6-aa36-9ea687114946
