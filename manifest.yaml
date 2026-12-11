@@ -1,6 +1,7 @@
 name: rdc-reporting
+version: 1.0.0
 type: extension
-platform_version: ">=1.0.0"
+platform_version: ">=0.1.0"
 description: >
   Analytics-extension package for OpenLMIS DRC (LOGIMEV).
   Adds the DRC-specific dbt staging models, marts and Superset dashboards
