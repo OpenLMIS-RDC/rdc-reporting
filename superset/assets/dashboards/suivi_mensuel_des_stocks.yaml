@@ -142,7 +142,25 @@ css: "\n:root,.dashboard{--lm-navy:#1f3864;--lm-navy-soft:#2c4f8a;--lm-navy-brig
   \ !important;flex:none !important;}\n\n/* === Barre de filtres : boutons align\xE9\
   s en bas, au niveau des s\xE9lecteurs === */\n[data-test=\"filter-bar\"] > div,\n\
   [data-test=\"filter-bar\"] [data-test=\"container\"],\n[data-test=\"filter-bar\"\
-  ] div:has(> [data-test=\"dropdown-container-btn\"]){align-items:flex-end !important;}\n"
+  ] div:has(> [data-test=\"dropdown-container-btn\"]){align-items:flex-end !important;}\n\
+  \n/* Libelles FR des boutons de la barre de filtres */\nbutton[data-test=\"filter-bar__apply-button\"\
+  ] > span,\nbutton[data-test=\"filter-bar__clear-button\"] > span{font-size:0 !important}\n\
+  button[data-test=\"filter-bar__apply-button\"] > span::after{content:\"Rechercher\"\
+  ;font-size:14px}\nbutton[data-test=\"filter-bar__clear-button\"] > span::after{content:\"\
+  Effacer\";font-size:14px}\n/* Libelle FR du bouton More filters */\nbutton[data-test=\"\
+  dropdown-container-btn\"] > span:not([class]){font-size:0 !important}\nbutton[data-test=\"\
+  dropdown-container-btn\"] > span:not([class])::after{content:\"Plus de filtres\"\
+  ;font-size:12px}\n\n/* Libelles FR Select all / Clear dans les listes deroulantes\
+  \ des filtres */\n.ant-select-dropdown .ant-flex-justify-space-between > button\
+  \ > span{font-size:0 !important}\n.ant-select-dropdown .ant-flex-justify-space-between\
+  \ > button:first-child > span::after{content:\"Tout s\\00E9lectionner\";font-size:12px}\n\
+  .ant-select-dropdown .ant-flex-justify-space-between > button:last-child > span::after{content:\"\
+  Effacer\";font-size:12px}\n\n/* LARGEUR FILTRES - debut */\n[data-test=\"filter-bar\"\
+  ] .filter-item-wrapper{width:150px !important;min-width:0 !important;max-width:150px\
+  \ !important}\n[data-test=\"filter-bar\"] .filter-item-wrapper .ant-form-item,[data-test=\"\
+  filter-bar\"] .filter-item-wrapper .ant-form-item-control,[data-test=\"filter-bar\"\
+  ] .filter-item-wrapper .ant-select{width:100% !important;min-width:0 !important;max-width:100%\
+  \ !important}\n/* LARGEUR FILTRES - fin */\n"
 slug: rapport_stock_superset
 certified_by: null
 certification_details: null
@@ -2330,9 +2348,115 @@ metadata:
   cross_filters_enabled: false
   filter_bar_orientation: HORIZONTAL
   native_filter_configuration:
+  - id: NATIVE_FILTER-Q0gkj4goy1
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Programme
+    filterType: filter_select
+    targets:
+    - column:
+        name: programme
+      datasetUuid: 04d9d4a7-e0d0-4ea4-8274-3517437df4e9
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-JAecgYKcc0
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 43
+    - 46
+    - 47
+    - 48
+    - 49
+    - 50
+    - 54
+    - 56
+    - 57
+    - 60
+    - 61
+    - 66
+    - 67
+    - 73
+    - 74
+    - 75
+    - 38
+    - 77
+    - 92
+    - 96
+    - 98
+    - 103
+    - 104
+    - 106
+    - 122
+    - 123
+    - 125
+    - 128
+    - 129
+    - 136
+    - 139
+    - 140
+    - 142
+    - 143
+    - 144
+    - 151
+    - 152
+    - 154
+    - 158
+    - 159
+    - 161
+    - 164
+    - 167
+    - 168
+    - 169
+    - 171
+    - 173
+    - 175
+    - 133
+    - 179
+    - 181
+    - 183
+    - 184
+    - 185
+    - 189
+    - 191
+    - 310
+    - 314
+    - 306
+    - 311
+    - 307
+    - 312
+    - 309
+    - 313
+    - 39
+    - 308
+    - 315
+    - 83
+    - 147
+    - 155
+    - 145
+    - 153
+    tabsInScope:
+    - TAB-DjWxEMPFUY
+    - TAB-E9ZZf_NNCj
+    - TAB-NjfDqlI3bk
+    - TAB-qQT00VRCnz
+    - TAB-aFl1OaMwS8
+    - TAB-ePGrU_ajKiB
+    - TAB-pkPeremption
   - id: NATIVE_FILTER-BPuhyOkzYO
     type: NATIVE_FILTER
-    name: Niveau
+    name: Niveau d'Organisation
     filterType: filter_select
     description: ''
     targets:
@@ -2438,7 +2562,7 @@ metadata:
     - TAB-pkPeremption
   - id: NATIVE_FILTER-H4iM3gi7a8
     type: NATIVE_FILTER
-    name: "Unit\xE9"
+    name: "Unit\xE9 d'organisation"
     filterType: filter_select
     description: ''
     targets:
@@ -2546,7 +2670,7 @@ metadata:
     - TAB-pkPeremption
   - id: NATIVE_FILTER-Sw0EFXKGS1
     type: NATIVE_FILTER
-    name: Type
+    name: Type de Structure
     filterType: filter_select
     description: ''
     targets:
@@ -2672,112 +2796,6 @@ metadata:
     cascadeParentIds:
     - NATIVE_FILTER-Sw0EFXKGS1
     - NATIVE_FILTER-H4iM3gi7a8
-    scope:
-      rootPath:
-      - ROOT_ID
-      excluded: []
-    type: NATIVE_FILTER
-    description: ''
-    chartsInScope:
-    - 43
-    - 46
-    - 47
-    - 48
-    - 49
-    - 50
-    - 54
-    - 56
-    - 57
-    - 60
-    - 61
-    - 66
-    - 67
-    - 73
-    - 74
-    - 75
-    - 38
-    - 77
-    - 92
-    - 96
-    - 98
-    - 103
-    - 104
-    - 106
-    - 122
-    - 123
-    - 125
-    - 128
-    - 129
-    - 136
-    - 139
-    - 140
-    - 142
-    - 143
-    - 144
-    - 151
-    - 152
-    - 154
-    - 158
-    - 159
-    - 161
-    - 164
-    - 167
-    - 168
-    - 169
-    - 171
-    - 173
-    - 175
-    - 133
-    - 179
-    - 181
-    - 183
-    - 184
-    - 185
-    - 189
-    - 191
-    - 310
-    - 314
-    - 306
-    - 311
-    - 307
-    - 312
-    - 309
-    - 313
-    - 39
-    - 308
-    - 315
-    - 83
-    - 147
-    - 155
-    - 145
-    - 153
-    tabsInScope:
-    - TAB-DjWxEMPFUY
-    - TAB-E9ZZf_NNCj
-    - TAB-NjfDqlI3bk
-    - TAB-qQT00VRCnz
-    - TAB-aFl1OaMwS8
-    - TAB-ePGrU_ajKiB
-    - TAB-pkPeremption
-  - id: NATIVE_FILTER-Q0gkj4goy1
-    controlValues:
-      enableEmptyFilter: false
-      defaultToFirstItem: false
-      multiSelect: true
-      searchAllOptions: false
-      inverseSelection: false
-    name: Programme
-    filterType: filter_select
-    targets:
-    - column:
-        name: programme
-      datasetUuid: 04d9d4a7-e0d0-4ea4-8274-3517437df4e9
-    defaultDataMask:
-      extraFormData: {}
-      filterState: {}
-      ownState: {}
-    cascadeParentIds:
-    - NATIVE_FILTER-JAecgYKcc0
     scope:
       rootPath:
       - ROOT_ID
@@ -3002,14 +3020,11 @@ metadata:
       - 139
       - 191
       - 67
-      - 165
       - 185
       - 98
-      - 150
       - 147
       - 54
       - 74
-      - 131
       - 128
       - 171
       - 153
@@ -3111,14 +3126,11 @@ metadata:
       - 139
       - 191
       - 67
-      - 165
       - 185
       - 98
-      - 150
       - 147
       - 54
       - 74
-      - 131
       - 128
       - 171
       - 153

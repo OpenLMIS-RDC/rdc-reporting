@@ -1,3 +1,9 @@
+1.0.2 / 2026-12-14
+==================
+
+Improvements:
+* Suivi journalier des stocks, Suivi mensuel des stocks, Suivi des commandes: French filter labels.
+
 1.0.1 / 2026-12-11
 ==================
 

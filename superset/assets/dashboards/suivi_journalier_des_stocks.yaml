@@ -105,7 +105,27 @@ css: "\n:root,.dashboard{--lm-navy:#1f3864;--lm-navy-soft:#2c4f8a;--lm-navy-brig
   \ !important;flex:none !important;}\n\n/* === Barre de filtres : boutons align\xE9\
   s en bas, au niveau des s\xE9lecteurs === */\n[data-test=\"filter-bar\"] > div,\n\
   [data-test=\"filter-bar\"] [data-test=\"container\"],\n[data-test=\"filter-bar\"\
-  ] div:has(> [data-test=\"dropdown-container-btn\"]){align-items:flex-end !important;}\n"
+  ] div:has(> [data-test=\"dropdown-container-btn\"]){align-items:flex-end !important;}\n\
+  \n/* Libelles FR des boutons de la barre de filtres */\n.dashboard button[data-test=\"\
+  filter-bar__apply-button\"] > span,\n.dashboard button[data-test=\"filter-bar__clear-button\"\
+  ] > span,\nbutton[data-test=\"filter-bar__apply-button\"] > span,\nbutton[data-test=\"\
+  filter-bar__clear-button\"] > span{font-size:0 !important}\nbutton[data-test=\"\
+  filter-bar__apply-button\"] > span::after{content:\"Rechercher\";font-size:14px}\n\
+  button[data-test=\"filter-bar__clear-button\"] > span::after{content:\"Effacer\"\
+  ;font-size:14px}\n\n/* Libelle FR du bouton More filters */\nbutton[data-test=\"\
+  dropdown-container-btn\"] > span:not([class]){font-size:0 !important}\nbutton[data-test=\"\
+  dropdown-container-btn\"] > span:not([class])::after{content:\"Plus de filtres\"\
+  ;font-size:12px}\n\n/* Libelles FR Select all / Clear dans les listes deroulantes\
+  \ des filtres */\n.ant-select-dropdown .ant-flex-justify-space-between > button\
+  \ > span{font-size:0 !important}\n.ant-select-dropdown .ant-flex-justify-space-between\
+  \ > button:first-child > span::after{content:\"Tout s\\00E9lectionner\";font-size:12px}\n\
+  .ant-select-dropdown .ant-flex-justify-space-between > button:last-child > span::after{content:\"\
+  Effacer\";font-size:12px}\n\n/* LARGEUR FILTRES - debut */\n[data-test=\"filter-bar\"\
+  ] .filter-item-wrapper{width:150px !important;min-width:0 !important;max-width:150px\
+  \ !important}\n[data-test=\"filter-bar\"] .filter-item-wrapper .ant-form-item,[data-test=\"\
+  filter-bar\"] .filter-item-wrapper .ant-form-item-control,[data-test=\"filter-bar\"\
+  ] .filter-item-wrapper .ant-select{width:100% !important;min-width:0 !important;max-width:100%\
+  \ !important}\n/* LARGEUR FILTRES - fin */\n"
 slug: rapport_stock_rdc
 certified_by: null
 certification_details: null
@@ -952,247 +972,6 @@ metadata:
   cross_filters_enabled: true
   filter_bar_orientation: HORIZONTAL
   native_filter_configuration:
-  - id: NATIVE_FILTER-rsNiveau
-    type: NATIVE_FILTER
-    name: Niveau
-    filterType: filter_select
-    description: ''
-    targets:
-    - column:
-        name: niveau_organisation
-      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
-    scope:
-      rootPath:
-      - ROOT_ID
-      excluded: []
-    controlValues:
-      sortAscending: true
-      enableEmptyFilter: false
-      defaultToFirstItem: false
-      creatable: true
-      multiSelect: true
-      searchAllOptions: false
-      inverseSelection: false
-    defaultDataMask:
-      extraFormData: {}
-      filterState: {}
-      ownState: {}
-    cascadeParentIds: []
-    sortMetric: null
-    chartsInScope:
-    - 220
-    - 200
-    - 213
-    - 209
-    - 205
-    - 206
-    - 210
-    - 218
-    - 211
-    - 219
-    - 223
-    - 202
-    - 207
-    - 215
-    - 216
-    - 221
-    - 204
-    - 217
-    - 224
-    - 222
-    - 203
-    - 212
-    - 201
-    - 199
-    - 225
-    - 198
-    - 214
-    - 208
-    tabsInScope:
-    - TAB-3752so13
-    - TAB-1amm1ls
-    - TAB-20shpv7b
-  - id: NATIVE_FILTER-rsUnite
-    type: NATIVE_FILTER
-    name: "Unit\xE9"
-    filterType: filter_select
-    description: ''
-    targets:
-    - column:
-        name: unite_organisation
-      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
-    scope:
-      rootPath:
-      - ROOT_ID
-      excluded: []
-    controlValues:
-      sortAscending: true
-      enableEmptyFilter: false
-      defaultToFirstItem: false
-      creatable: true
-      multiSelect: true
-      searchAllOptions: false
-      inverseSelection: false
-    defaultDataMask:
-      extraFormData: {}
-      filterState: {}
-      ownState: {}
-    cascadeParentIds:
-    - NATIVE_FILTER-rsNiveau
-    sortMetric: null
-    chartsInScope:
-    - 220
-    - 200
-    - 213
-    - 209
-    - 205
-    - 206
-    - 210
-    - 218
-    - 211
-    - 219
-    - 223
-    - 202
-    - 207
-    - 215
-    - 216
-    - 221
-    - 204
-    - 217
-    - 224
-    - 222
-    - 203
-    - 212
-    - 201
-    - 199
-    - 225
-    - 198
-    - 214
-    - 208
-    tabsInScope:
-    - TAB-3752so13
-    - TAB-1amm1ls
-    - TAB-20shpv7b
-  - id: NATIVE_FILTER-rsTypeStr
-    type: NATIVE_FILTER
-    name: Type
-    filterType: filter_select
-    description: ''
-    targets:
-    - column:
-        name: type_structure
-      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
-    scope:
-      rootPath:
-      - ROOT_ID
-      excluded: []
-    controlValues:
-      sortAscending: true
-      enableEmptyFilter: false
-      defaultToFirstItem: false
-      creatable: true
-      multiSelect: true
-      searchAllOptions: false
-      inverseSelection: false
-    defaultDataMask:
-      extraFormData: {}
-      filterState: {}
-      ownState: {}
-    cascadeParentIds:
-    - NATIVE_FILTER-rsUnite
-    sortMetric: null
-    chartsInScope:
-    - 220
-    - 200
-    - 213
-    - 209
-    - 205
-    - 206
-    - 210
-    - 218
-    - 211
-    - 219
-    - 223
-    - 202
-    - 207
-    - 215
-    - 216
-    - 221
-    - 204
-    - 217
-    - 224
-    - 222
-    - 203
-    - 212
-    - 201
-    - 199
-    - 225
-    - 198
-    - 214
-    - 208
-    tabsInScope:
-    - TAB-3752so13
-    - TAB-1amm1ls
-    - TAB-20shpv7b
-  - id: NATIVE_FILTER-rsStruct
-    name: Structure
-    filterType: filter_select
-    type: NATIVE_FILTER
-    targets:
-    - column:
-        name: structure
-      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
-    controlValues:
-      sortAscending: true
-      enableEmptyFilter: false
-      defaultToFirstItem: false
-      multiSelect: true
-      searchAllOptions: false
-      inverseSelection: false
-    cascadeParentIds:
-    - NATIVE_FILTER-rsTypeStr
-    defaultDataMask:
-      extraFormData: {}
-      filterState: {}
-      ownState: {}
-    scope:
-      rootPath:
-      - ROOT_ID
-      excluded: []
-    description: ''
-    chartsInScope:
-    - 220
-    - 200
-    - 213
-    - 209
-    - 205
-    - 206
-    - 210
-    - 218
-    - 211
-    - 219
-    - 223
-    - 202
-    - 207
-    - 215
-    - 216
-    - 221
-    - 204
-    - 217
-    - 224
-    - 222
-    - 203
-    - 212
-    - 201
-    - 199
-    - 225
-    - 198
-    - 214
-    - 208
-    tabsInScope:
-    - TAB-3752so13
-    - TAB-1amm1ls
-    - TAB-20shpv7b
   - id: NATIVE_FILTER-rsProg
     name: Programme
     filterType: filter_select
@@ -1252,6 +1031,117 @@ metadata:
     - TAB-3752so13
     - TAB-1amm1ls
     - TAB-20shpv7b
+  - id: NATIVE_FILTER-rsNiveau
+    type: NATIVE_FILTER
+    name: Niveau d'Organisation
+    filterType: filter_select
+    description: ''
+    targets:
+    - column:
+        name: niveau_organisation
+      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    controlValues:
+      sortAscending: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    sortMetric: null
+  - id: NATIVE_FILTER-rsUnite
+    type: NATIVE_FILTER
+    name: "Unit\xE9 d'organisation"
+    filterType: filter_select
+    description: ''
+    targets:
+    - column:
+        name: unite_organisation
+      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    controlValues:
+      sortAscending: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-rsNiveau
+    sortMetric: null
+  - id: NATIVE_FILTER-rsTypeStr
+    type: NATIVE_FILTER
+    name: Type de Structure
+    filterType: filter_select
+    description: ''
+    targets:
+    - column:
+        name: type_structure
+      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    controlValues:
+      sortAscending: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-rsUnite
+    sortMetric: null
+  - id: NATIVE_FILTER-rsStruct
+    type: NATIVE_FILTER
+    name: Structure
+    filterType: filter_select
+    description: ''
+    targets:
+    - column:
+        name: structure
+      datasetUuid: 759bfb27-3540-48f6-aa36-9ea687114946
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    controlValues:
+      sortAscending: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-rsTypeStr
+    sortMetric: null
   - id: NATIVE_FILTER-rsProd
     name: Produit
     filterType: filter_select
